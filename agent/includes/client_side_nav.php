@@ -128,6 +128,19 @@
 
                     <?php if (lookupUserPermission("module_support") >= 1) { ?>
                         <li class="nav-item">
+                            <a href="/agent/entities.php?client_id=<?php echo $client_id; ?>" class="nav-link <?php if (basename($_SERVER["PHP_SELF"]) == "entities.php") { echo "active"; } ?>">
+                                <i class="nav-icon fas fa-th-list"></i>
+                                <p>
+                                    Entities
+                                    <?php
+                                    if ($num_entities > 0) { ?>
+                                        <span class="right badge text-light"><?php echo $num_entities; ?></span>
+                                    <?php } ?>
+                                </p>
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
                             <a href="/agent/assets.php?client_id=<?php echo $client_id; ?>" class="nav-link <?php if (basename($_SERVER["PHP_SELF"]) == "assets.php" || basename($_SERVER["PHP_SELF"]) == "client_asset_details.php") { echo "active"; } ?>">
                                 <i class="nav-icon fas fa-desktop"></i>
                                 <p>

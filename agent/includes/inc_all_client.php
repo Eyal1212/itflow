@@ -214,6 +214,9 @@ if (isset($_GET['client_id'])) {
         $row = mysqli_fetch_assoc(mysqli_query($mysqli, "SELECT COUNT('trip_id') AS num FROM trips WHERE trip_archived_at IS NULL AND trip_client_id = $client_id"));
         $num_trips = $row['num'];
 
+        $row = mysqli_fetch_assoc(mysqli_query($mysqli, "SELECT COUNT('entity_id') AS num FROM entities WHERE entity_client_id = $client_id"));
+        $num_entities = $row['num'];
+
         // Expiring Items
 
         // Count Domains Expiring within 45 Days
