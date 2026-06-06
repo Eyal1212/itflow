@@ -6,7 +6,7 @@ enforceUserPermission('module_credential', 2);
 
 $credential_id = intval($_GET['id']);
 
-$sql = mysqli_query($mysqli, "SELECT * FROM credentials WHERE credential_id = $credential_id LIMIT 1");
+$sql = mysqli_query($mysqli, "SELECT * FROM credentials LEFT JOIN entities ON credential_entity_id = entity_id WHERE credential_id = $credential_id LIMIT 1");
 
 $row = mysqli_fetch_assoc($sql);
 $client_id = intval($row['credential_client_id']);
@@ -25,6 +25,8 @@ $credential_archived_at = nullable_htmlentities($row['credential_archived_at']);
 $credential_favorite = intval($row['credential_favorite']);
 $credential_contact_id = intval($row['credential_contact_id']);
 $credential_asset_id = intval($row['credential_asset_id']);
+$credential_entity_id = intval($row['credential_entity_id']);
+$entity_name = nullable_htmlentities($row['entity_name']);
 
 // Tags
 $credential_tag_id_array = array();
@@ -239,12 +241,17 @@ ob_start();
                             <?php
                             $sql_entity_select = mysqli_query($mysqli, "SELECT * FROM entities WHERE entity_client_id = $client_id ORDER BY entity_name ASC");
                             while ($row = mysqli_fetch_assoc($sql_entity_select)) {
-                                $entity_id = intval($row['entity_id']);
-                                $entity_name = nullable_htmlentities($row['entity_name']);
+                                $entity_id_select = intval($row['entity_id']);
+                                $entity_name_select = nullable_htmlentities($row['entity_name']);
                                 ?>
-                                <option value="<?= $entity_id ?>" <?php if ($credential_entity_id == $entity_id) { echo "selected"; } ?>><?= $entity_name ?></option>
+                                <option value="<?= $entity_id_select ?>" <?php if ($credential_entity_id == $entity_id_select) { echo "selected"; } ?>><?= $entity_name_select ?></option>
                             <?php } ?>
                         </select>
+                        <?php if ($credential_entity_id > 0) { ?>
+                        <div class="input-group-append">
+                            <a href="entity_details.php?entity_id=<?= $credential_entity_id ?>&client_id=<?= $client_id ?>" class="btn btn-light"><i class="fa fa-fw fa-eye"></i></a>
+                        </div>
+                        <?php } ?>
                     </div>
                 </div>
             </div>

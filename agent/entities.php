@@ -125,7 +125,7 @@ $num_rows = mysqli_fetch_row(mysqli_query($mysqli, "SELECT FOUND_ROWS()"));
                     ?>
                     <tr>
                         <td>
-                            <a class="text-dark" href="#" class="ajax-modal" data-modal-url="modals/entity/entity_edit.php?id=<?= $entity_id ?>">
+                            <a class="text-dark" href="entity_details.php?entity_id=<?= $entity_id ?>&client_id=<?= $client_id_row ?>">
                                 <strong><?php echo $entity_name; ?></strong>
                             </a>
                         </td>

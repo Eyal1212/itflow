@@ -8,6 +8,7 @@ $sql = mysqli_query($mysqli, "SELECT * FROM assets
     LEFT JOIN clients ON client_id = asset_client_id
     LEFT JOIN contacts ON asset_contact_id = contact_id
     LEFT JOIN locations ON asset_location_id = location_id
+    LEFT JOIN entities ON asset_entity_id = entity_id
     LEFT JOIN asset_interfaces ON interface_asset_id = asset_id AND interface_primary = 1
     WHERE asset_id = $asset_id
     LIMIT 1
@@ -40,6 +41,8 @@ $asset_created_at = nullable_htmlentities($row['asset_created_at']);
 $asset_vendor_id = intval($row['asset_vendor_id']);
 $asset_location_id = intval($row['asset_location_id']);
 $asset_contact_id = intval($row['asset_contact_id']);
+$asset_entity_id = intval($row['asset_entity_id']);
+$entity_name = nullable_htmlentities($row['entity_name']);
 
 $asset_ip = nullable_htmlentities($row['interface_ip']);
 $asset_ipv6 = nullable_htmlentities($row['interface_ipv6']);
@@ -372,7 +375,10 @@ ob_start();
                         <div><i class="fa fa-fw fa-map-marker-alt text-secondary mr-2"></i><?php echo $location_name_display; ?></div>
                     <?php }
                     if ($contact_name) { ?>
-                        <div class="mt-2"><i class="fa fa-fw fa-user text-secondary mr-2"></i><?php echo $contact_name_display; ?></div>
+                        <div class="mt-2"><i class="fa fa-fw fa-user text-secondary mr-2"></i><?= $contact_name_display; ?></div>
+                    <?php }
+                    if ($asset_entity_id > 0) { ?>
+                        <div class="mt-2"><i class="fa fa-fw fa-city text-secondary mr-2"></i><a href="entity_details.php?entity_id=<?= $asset_entity_id ?>&client_id=<?= $client_id ?>"><?= $entity_name; ?></a></div>
                     <?php }
                     if ($contact_email) { ?>
                         <div class="mt-2"><i class="fa fa-fw fa-envelope text-secondary mr-2"></i><a href='mailto:<?php echo $contact_email; ?>'><?php echo $contact_email; ?></a><button class='btn btn-sm clipboardjs' data-clipboard-text='<?php echo $contact_email; ?>'><i class='far fa-copy text-secondary'></i></button></div>
