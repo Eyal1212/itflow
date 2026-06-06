@@ -44,6 +44,12 @@
                 <li class="nav-header">TAGS & CATEGORIES</li>
 
                 <li class="nav-item">
+                    <a href="/admin/entities.php" class="nav-link <?php echo (basename($_SERVER['PHP_SELF']) == 'entities.php' ? 'active' : ''); ?>">
+                        <i class="nav-icon fas fa-th-list"></i>
+                        <p>Entities</p>
+                    </a>
+                </li>
+                <li class="nav-item">
                     <a href="/admin/tag.php" class="nav-link <?php echo (basename($_SERVER['PHP_SELF']) == 'tag.php' ? 'active' : ''); ?>">
                         <i class="nav-icon fas fa-tags"></i>
                         <p>Tags</p>
