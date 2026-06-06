@@ -221,13 +221,34 @@ ob_start();
 
                                 ?>
                                 <option <?php if ($credential_asset_id == $asset_id_select) { echo "selected"; } ?> value="<?php echo $asset_id_select; ?>"><?php echo $asset_select_display_string; ?></option>
-
-                            <?php } ?>
+                                <?php
+                            }
+                            ?>
                         </select>
                     </div>
                 </div>
 
+                <div class="form-group">
+                    <label>Entity</label>
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fa fa-fw fa-city"></i></span>
+                        </div>
+                        <select class="form-control select2" name="entity">
+                            <option value="0">- Select Entity -</option>
+                            <?php
+                            $sql_entity_select = mysqli_query($mysqli, "SELECT * FROM entities WHERE entity_client_id = $client_id ORDER BY entity_name ASC");
+                            while ($row = mysqli_fetch_assoc($sql_entity_select)) {
+                                $entity_id = intval($row['entity_id']);
+                                $entity_name = nullable_htmlentities($row['entity_name']);
+                                ?>
+                                <option value="<?= $entity_id ?>" <?php if ($credential_entity_id == $entity_id) { echo "selected"; } ?>><?= $entity_name ?></option>
+                            <?php } ?>
+                        </select>
+                    </div>
+                </div>
             </div>
+            <?php } ?>
 
             <div class="tab-pane fade" id="pills-credential-notes<?php echo $credential_id; ?>">
 

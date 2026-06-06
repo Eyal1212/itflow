@@ -41,6 +41,9 @@ $asset_vendor_id = intval($row['asset_vendor_id']);
 $asset_location_id = intval($row['asset_location_id']);
 $asset_contact_id = intval($row['asset_contact_id']);
 $asset_network_id = intval($row['interface_network_id']);
+$asset_entity_id = intval($row['asset_entity_id']);
+
+$sql_entity_select = mysqli_query($mysqli, "SELECT * FROM entities WHERE entity_client_id = $client_id ORDER BY entity_name ASC");
 
 $device_icon = getAssetIcon($asset_type);
 
@@ -230,6 +233,25 @@ ob_start();
                             <span class="input-group-text"><i class="fa fa-fw fa-map-marker-alt"></i></span>
                         </div>
                         <input type="text" class="form-control" name="physical_location" placeholder="Physical location eg. Floor 2, Closet B" maxlength="200" value="<?= $asset_physical_location ?>">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Entity</label>
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fa fa-fw fa-city"></i></span>
+                        </div>
+                        <select class="form-control select2" name="entity">
+                            <option value="0">- Select Entity -</option>
+                            <?php
+                            while ($row = mysqli_fetch_assoc($sql_entity_select)) {
+                                $entity_id = intval($row['entity_id']);
+                                $entity_name = nullable_htmlentities($row['entity_name']);
+                                ?>
+                                <option value="<?= $entity_id ?>" <?php if ($asset_entity_id == $entity_id) { echo "selected"; } ?>><?= $entity_name ?></option>
+                            <?php } ?>
+                        </select>
                     </div>
                 </div>
 

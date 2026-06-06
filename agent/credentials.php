@@ -298,6 +298,7 @@ $num_rows = mysqli_fetch_row(mysqli_query($mysqli, "SELECT FOUND_ROWS()"));
                                     URI <?php if ($sort == 'credential_uri') { echo $order_icon; } ?>
                                 </a>
                             </th>
+                            <th>Entity</th>
                             <th></th>
                             <?php if (!$client_url) { ?>
                             <th>
@@ -448,6 +449,7 @@ $num_rows = mysqli_fetch_row(mysqli_query($mysqli, "SELECT FOUND_ROWS()"));
                                 </td>
                                 <td class="text-nowrap"><?php echo $otp_display; ?></td>
                                 <td><?php echo $credential_uri_display; ?></td>
+                                <td><?php echo nullable_htmlentities($row['entity_name']); ?></td>
                                 <td>
                                     <?php echo "$credential_contact_display$credential_asset_display"; ?>
                                     <?php if (mysqli_num_rows($sql_shared) > 0) { ?>
@@ -547,4 +549,5 @@ $num_rows = mysqli_fetch_row(mysqli_query($mysqli, "SELECT FOUND_ROWS()"));
 if ($client_url) {
     require_once "modals/share_modal.php";
 }
+require_once "../includes/footer.php";
 require_once "../includes/footer.php";

@@ -451,6 +451,7 @@ $num_rows = mysqli_fetch_row(mysqli_query($mysqli, "SELECT FOUND_ROWS()"));
                                 </a>
                             </th>
                         <?php } ?>
+                            <th>Entity</th>
                             <th>
                                 <a class="text-secondary" href="?<?php echo $url_query_strings_sort; ?>&sort=interface_ip&order=<?php echo $disp; ?>">
                                     IP <?php if ($sort == 'interface_ip') { echo $order_icon; } ?>
@@ -715,6 +716,7 @@ $num_rows = mysqli_fetch_row(mysqli_query($mysqli, "SELECT FOUND_ROWS()"));
                                 <div><?php echo $location_name_display; ?></div>
                                 <div><small><?php echo $asset_physical_location_display; ?></small></div>
                             </td>
+                            <td><?php echo nullable_htmlentities($row['entity_name']); ?></td>
                             <td><span class="badge badge-pill badge-secondary p-2"><?php echo $asset_status; ?></span></td>
                             <?php if (!$client_url) { ?>
                             <td><a href="assets.php?client_id=<?php echo $client_id; ?>"><?php echo $client_name; ?></a></td>
@@ -769,3 +771,4 @@ $num_rows = mysqli_fetch_row(mysqli_query($mysqli, "SELECT FOUND_ROWS()"));
 
 <?php
 require_once "../includes/footer.php";
+ter.php";

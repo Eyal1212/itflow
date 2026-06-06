@@ -223,6 +223,27 @@ ob_start();
 
                 <?php if ($client_id) { ?>
                 <div class="form-group">
+                    <label>Entity</label>
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text"><i class="fa fa-fw fa-city"></i></span>
+                        </div>
+                        <select class="form-control select2" name="entity">
+                            <option value="0">- Select Entity -</option>
+                            <?php
+                            while ($row = mysqli_fetch_assoc($sql_entity_select)) {
+                                $entity_id = intval($row['entity_id']);
+                                $entity_name = nullable_htmlentities($row['entity_name']);
+                                ?>
+                                <option value="<?= $entity_id ?>"><?= $entity_name ?></option>
+                            <?php } ?>
+                        </select>
+                    </div>
+                </div>
+                <?php } ?>
+
+                <?php if ($client_id) { ?>
+                <div class="form-group">
                     <label>Assign To</label>
                     <div class="input-group">
                         <div class="input-group-prepend">
